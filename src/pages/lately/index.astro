@@ -1,4 +1,5 @@
 ---
+import { url } from '../../lib/url';
 export const prerender = true;
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
@@ -18,7 +19,7 @@ function formatDate(date: Date) {
   <ul class="entries">
     {entries.map((entry) => (
       <li>
-        <a href={`/lately/${entry.id}`} class="entry-link">
+        <a href={url(`/lately/${entry.id}`)} class="entry-link">
           <span class="entry-title">{entry.data.title}</span>
           <span class="entry-meta">
             <span class="entry-count">{entry.data.links.length} links</span>

@@ -1,11 +1,13 @@
 ---
+import { url, pagePath } from '../lib/url';
+
 interface Props {
   title?: string;
   description?: string;
 }
 
 const { title = "Shreya Bhadwal", description = "Writing on tech, books, and everything in between." } = Astro.props;
-const currentPath = Astro.url.pathname;
+const currentPath = pagePath(Astro.url.pathname);
 ---
 
 <!doctype html>
@@ -14,23 +16,22 @@ const currentPath = Astro.url.pathname;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
     <meta name="generator" content={Astro.generator} />
     <title>{title === "Shreya Bhadwal" ? title : `${title} — Shreya Bhadwal`}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
-    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
   </head>
   <body>
     <header>
       <nav>
-        <a href="/" class="site-name">Shreya Bhadwal</a>
+        <a href={url('/')} class="site-name">Shreya Bhadwal</a>
         <ul>
-          <li><a href="/" class={currentPath === "/" ? "active" : ""}>Home</a></li>
-          <li><a href="/writing" class={currentPath.startsWith("/writing") ? "active" : ""}>Writing</a></li>
-          <li><a href="/lately" class={currentPath.startsWith("/lately") ? "active" : ""}>Lately</a></li>
-          <li><a href="/about" class={currentPath === "/about" ? "active" : ""}>About</a></li>
+          <li><a href={url('/')} class={currentPath === "/" ? "active" : ""}>Home</a></li>
+          <li><a href={url('/writing')} class={currentPath.startsWith("/writing") ? "active" : ""}>Writing</a></li>
+          <li><a href={url('/lately')} class={currentPath.startsWith("/lately") ? "active" : ""}>Lately</a></li>
+          <li><a href={url('/about')} class={currentPath === "/about" ? "active" : ""}>About</a></li>
         </ul>
       </nav>
     </header>
@@ -48,17 +49,6 @@ const currentPath = Astro.url.pathname;
       <p class="footer-copy">© {new Date().getFullYear()} Shreya Bhadwal · Made with AI. The opinions are still mine.</p>
     </footer>
   </body>
-  <script>
-    if (window.netlifyIdentity) {
-      window.netlifyIdentity.on("init", (user: any) => {
-        if (!user) {
-          window.netlifyIdentity.on("login", () => {
-            document.location.href = "/admin/";
-          });
-        }
-      });
-    }
-  </script>
 </html>
 
 <style is:global>

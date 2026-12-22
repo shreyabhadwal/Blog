@@ -1,4 +1,5 @@
 ---
+import { url } from '../../lib/url';
 export const prerender = true;
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
@@ -35,7 +36,7 @@ function formatDate(date: Date) {
     </ul>
 
     <footer class="page-footer">
-      <a href="/lately" class="back">← Back to Lately</a>
+      <a href={url('/lately')} class="back">← Back to Lately</a>
     </footer>
   </article>
 </Layout>

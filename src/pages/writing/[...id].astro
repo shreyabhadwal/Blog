@@ -1,4 +1,5 @@
 ---
+import { url } from '../../lib/url';
 export const prerender = true;
 import { getCollection, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
@@ -25,7 +26,7 @@ function formatDate(date: Date) {
       <div class="post-meta">
         <div class="tags">
           {post.data.tags.map((tag) => (
-            <a href={`/writing?tag=${tag}`} class="tag">{tag}</a>
+            <a href={url(`/writing?tag=${tag}`)} class="tag">{tag}</a>
           ))}
         </div>
         <time>{formatDate(post.data.date)}</time>
@@ -39,7 +40,7 @@ function formatDate(date: Date) {
     </div>
 
     <footer class="post-footer">
-      <a href="/writing" class="back">← Back to writing</a>
+      <a href={url('/writing')} class="back">← Back to writing</a>
     </footer>
   </article>
 </Layout>

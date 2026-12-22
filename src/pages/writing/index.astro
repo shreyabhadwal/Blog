@@ -1,4 +1,5 @@
 ---
+import { url } from '../../lib/url';
 export const prerender = true;
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
@@ -6,7 +7,7 @@ import Layout from '../../layouts/Layout.astro';
 const allPosts = await getCollection('posts', ({ data }) => !data.draft);
 const posts = allPosts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
-const tags = ['all', 'career', 'books', 'culture', 'notes'] as const;
+const tags = ['all', ...new Set(posts.flatMap((post) => post.data.tags).sort())];
 
 function formatDate(date: Date) {
   return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
@@ -28,7 +29,7 @@ function formatDate(date: Date) {
   <ul class="post-list" id="post-list">
     {posts.map((post) => (
       <li data-tags={post.data.tags.join(',')}>
-        <a href={`/writing/${post.id}`} class="post-link">
+        <a href={url(`/writing/${post.id}`)} class="post-link">
           <div class="post-left">
             <span class="post-title">{post.data.title}</span>
             <span class="post-description">{post.data.description}</span>
